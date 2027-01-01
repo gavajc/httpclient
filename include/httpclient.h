@@ -2,6 +2,20 @@
 #define HTTPCLIENT_H
 //---------------------------------------------------------------------------------------
 
+/// @file    httpclient.h
+/// @author  Juan Carlos García Vázquez (gavajc@gmail.com)
+/// @date    2026-12-10
+/// @brief   Public interface for a blocking HTTP/HTTPS client built on Boost.Beast.
+///
+/// Declares the @c Stream::Http::HttpClient class along with its supporting
+/// configuration structures and enumerations. Provides a synchronous API over
+/// Boost.Beast's asynchronous operations, supporting:
+///  - Both plain HTTP and TLS-encrypted HTTPS connections.
+///  - Full-message and chunked/buffered streaming uploads and downloads.
+///  - Dual error-handling modes (non-throwing @c boost::system::error_code overloads
+///    and throwing @c boost::system::system_error overloads).
+///  - PIMPL encapsulation so consumers do not need to include Boost.Beast headers.
+
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
@@ -55,7 +69,7 @@ namespace Stream::Http
     /// boost::beast::http::request_serializer<boost::beast::http::buffer_body>.
     using StreamingRequest = boost::beast::http::serializer<true, boost::beast::http::buffer_body, boost::beast::http::basic_fields<std::allocator<char>>>;
 
-    /// Opaque Class
+    // Opaque Class. Forward declaration for PIMPL
     class HttpStream;
 
     /// Blocking HTTP/HTTPS client built on Boost.Beast.
@@ -87,7 +101,7 @@ namespace Stream::Http
     ///    target_link_libraries(app PRIVATE "-framework Security" "-framework CoreFoundation").
     ///  - Any platform: SetCaFile adds your own CA file, which is also the way to use a
     ///    corporate or private CA.
-    /// If the TLS handshake ends in a timeout with OpenSSL 3.5 or later, see SetTlsGroups.
+    /// If the TLS handshake ends in a timeout with OpenSSL 3.5 or later, @see SetTlsGroups.
     class HttpClient
     {
     private:
